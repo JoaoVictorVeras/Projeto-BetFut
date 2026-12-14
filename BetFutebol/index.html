@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BetFutebol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topo" class="escondido">
+    <h1 class="logo" onclick="mostrarTela(usuarioLogado && usuarioLogado.admin ? 'admin' : 'partidas')" title="Voltar ao menu">⚽ BetFutebol</h1>
+    <nav>
+      <button onclick="mostrarTela('partidas')">Partidas</button>
+      <button onclick="mostrarTela('resultados')">Resultados</button>
+      <button onclick="mostrarTela('apostas')">Minhas apostas</button>
+      <button id="botaoAdmin" class="escondido" onclick="mostrarTela('admin')">Administração</button>
+    </nav>
+    <div class="usuario">
+      <span id="nomeUsuario"></span>
+      <strong id="saldo"></strong>
+      <button id="botaoSaldo" onclick="depositar()">+ Saldo</button>
+      <button onclick="sair()">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="tela-login" class="tela">
+      <h2 class="centro">Bem-vindo ao BetFutebol</h2>
+      <div class="login-area">
+        <form id="formLogin" onsubmit="fazerLogin(event)" class="caixa">
+          <h3>Entrar</h3>
+          <input type="email" id="loginEmail" placeholder="E-mail" required>
+          <input type="password" id="loginSenha" placeholder="Senha" required>
+          <button type="submit">Entrar</button>
+          <p class="dica">Não tem conta? <a href="#" onclick="mostrarCadastro(event)">Registrar</a></p>
+          <p class="dica">Acesso administrativo: admin@gmail.com</p>
+        </form>
+        <form id="formCadastro" onsubmit="fazerCadastro(event)" class="caixa escondido">
+          <h3>Registrar</h3>
+          <input type="text" id="cadNome" placeholder="Nome" required>
+          <input type="email" id="cadEmail" placeholder="E-mail" required>
+          <input type="password" id="cadSenha" placeholder="Senha (mín. 6 caracteres)" required>
+          <label class="check"><input type="checkbox" id="cadIdade"> Tenho 18 anos ou mais</label>
+          <button type="submit">Cadastrar</button>
+          <p class="dica">Já tem conta? <a href="#" onclick="mostrarLogin(event)">Entrar</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="tela-partidas" class="tela escondido">
+      <h2>Partidas abertas</h2>
+      <p class="dica">Consulte as cotações e as estatísticas disponíveis antes de fazer seu palpite.</p>
+      <div id="listaPartidas"></div>
+      <div id="boxAposta" class="caixa escondido">
+        <h3>Sua aposta</h3>
+        <p id="textoAposta"></p>
+        <input type="number" id="valorAposta" placeholder="Valor (R$)" min="1" oninput="calcularRetorno()">
+        <p>Retorno possível: <strong id="retornoPossivel">R$ 0,00</strong></p>
+        <button onclick="confirmarAposta()">Confirmar aposta</button>
+        <button class="cinza" onclick="cancelarAposta()">Cancelar</button>
+      </div>
+    </section>
+
+    <section id="tela-resultados" class="tela escondido">
+      <h2>Resultados</h2>
+      <div id="listaResultados"></div>
+    </section>
+
+    <section id="tela-apostas" class="tela escondido">
+      <h2>Minhas apostas</h2>
+      <div class="tabela-responsiva">
+        <table>
+          <thead><tr><th>Partida</th><th>Palpite</th><th>Odd</th><th>Valor</th><th>Situação</th></tr></thead>
+          <tbody id="tabelaApostas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tela-admin" class="tela escondido">
+      <h2>Painel administrativo</h2>
+      <p class="dica">Gerenciamento da plataforma — acesso restrito ao administrador.</p>
+      <div class="abas-admin">
+        <button class="admin-aba ativa" data-aba="partidas" onclick="abrirAdmin('partidas')">Partidas e odds</button>
+        <button class="admin-aba" data-aba="usuarios" onclick="abrirAdmin('usuarios')">Usuários</button>
+        <button class="admin-aba" data-aba="apostas" onclick="abrirAdmin('apostas')">Apostas</button>
+        <button class="admin-aba" data-aba="relatorios" onclick="abrirAdmin('relatorios')">Relatórios</button>
+        <button class="admin-aba" data-aba="logs" onclick="abrirAdmin('logs')">Atividades</button>
+      </div>
+      <div id="adminConteudo"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

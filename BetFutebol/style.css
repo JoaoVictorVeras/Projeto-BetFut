@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #101820; color: #fff; }
+main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+h2 { color: #2ecc71; }
+.escondido { display: none !important; }
+.centro { text-align: center; }
+.dica { font-size: 12px; color: #aaa; }
+header { background: #0b3d20; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+header h1 { margin: 0; font-size: 22px; }
+nav, .usuario { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.usuario { justify-content: flex-end; }
+#saldo { color: #f1c40f; }
+button { background: #2ecc71; color: #000; border: 0; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+button:hover { background: #27ae60; }
+button.cinza { background: #7f8c8d; color: #fff; }
+button.vermelho { background: #e74c3c; color: #fff; }
+input { padding: 8px; margin: 4px 0; border-radius: 5px; border: 1px solid #52616b; background: #fff; color: #111; width: 100%; min-width: 0; }
+form input[type="checkbox"] { width: auto; }
+.caixa, .partida { background: #1c2833; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+.login-area { max-width: 380px; margin: 0 auto; }
+a { color: #2ecc71; }
+.logo { cursor: pointer; }
+.check { display: block; margin: 8px 0; font-size: 14px; }
+.partida h3 { margin: 0 0 5px; }
+.partida small { display: block; color: #aaa; margin-top: 8px; }
+.times { display: flex; align-items: center; justify-content: space-around; margin-bottom: 8px; gap: 10px; }
+.time { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 140px; text-align: center; font-weight: bold; font-size: 14px; }
+.escudo-time { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.escudo-fallback { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #34495e; font-size: 27px; }
+.escudo-fallback { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #34495e; font-size: 27px; }
+.meio { font-size: 20px; color: #f1c40f; }
+.titulo-odds { margin-top: 12px; margin-bottom: 5px; color: #aebdc8; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+.odds { display: flex; gap: 8px; margin-top: 6px; }
+.odds button { flex: 1; min-width: 0; background: #34495e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 10px 6px; }
+.odd-tipo { font-size: 12px; font-weight: normal; overflow-wrap: anywhere; }
+.odd-valor { font-size: 18px; color: #2ecc71; }
+.odds button:hover { background: #2ecc71; color: #000; }
+#boxAposta { position: sticky; bottom: 10px; border: 2px solid #2ecc71; z-index: 2; }
+.estatisticas { margin-top: 12px; background: #14202a; padding: 10px; border-radius: 6px; }
+.estatisticas summary { cursor: pointer; color: #2ecc71; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; background: #1c2833; }
+th, td { padding: 8px; border-bottom: 1px solid #34495e; text-align: left; font-size: 14px; }
+.tabela-estatisticas { margin-top: 8px; }
+.tabela-estatisticas th, .tabela-estatisticas td { text-align: center; }
+.ganhou { color: #2ecc71; font-weight: bold; }
+.perdeu { color: #e74c3c; font-weight: bold; }
+.pendente { color: #f1c40f; font-weight: bold; }
+.abas-admin { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+.admin-aba { background: #34495e; color: #fff; }
+.admin-aba.ativa { background: #2ecc71; color: #000; }
+.form-admin { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 8px; }
+.form-admin button { align-self: center; }
+.tabela-responsiva { overflow-x: auto; width: 100%; }
+.odd-editar { min-width: 75px; width: 80px; display: inline-block; margin: 2px; }
+.grade-admin { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 10px; margin-bottom: 15px; }
+.grade-admin label { font-size: 13px; color: #ddd; }
+.cards-relatorio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.cards-relatorio .caixa h2 { margin-bottom: 0; }
+.lista-logs { padding-left: 20px; line-height: 1.8; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  header { justify-content: center; }
+  nav, .usuario { justify-content: center; }
+  .odds { flex-direction: column; }
+  .time { width: 42%; font-size: 12px; }
+  .escudo-time, .escudo-fallback { width: 40px; height: 40px; }
+  .odd-valor { font-size: 16px; }
+  .times { gap: 4px; }
+  .form-admin { grid-template-columns: 1fr; }
+  .grade-admin { grid-template-columns: 1fr; }
+  main { padding: 14px; }
+}
+
+/* Odds exibidas nos jogos finalizados (somente informativas) */
+.odds-historicas { margin-top: 12px; }
+.odd-historica { flex: 1; min-width: 0; background: #22313f; border: 1px solid #3b5266; border-radius: 6px; padding: 9px 5px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.odd-historica .odd-tipo { color: #d7e0e8; }
+.aviso-odd-historica { color: #9aa9b5 !important; font-size: 11px !important; }
+  .times {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+  }
+
+  .time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: bold;
+  }
+
+  .escudo-time {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  .escudo-fallback {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  .meio {
+    font-size: 20px;
+    font-weight: bold;
+  }
+.escudo-time {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  margin: 5px;
+}
